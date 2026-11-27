@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow Beauty Family — семейная студия красоты в Москве</title>
+<meta name="description" content="Follow Beauty Family — семейная студия красоты в Некрасовке. Стрижки, окрашивание, маникюр, уход за лицом и детские стрижки для всей семьи. Москва, проспект Защитников Москвы, 9 к1, 1 этаж.">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<style>
+  :root{
+    --coral:#FF4D3D;
+    --lime:#D8F34A;
+    --cream:#FFF7EC;
+    --plum:#241326;
+    --ink:#150E17;
+    --paper:#FFFDF7;
+    --muted:#6D5A62;
+    --line:2px solid var(--ink);
+    --shadow:8px 8px 0 var(--ink);
+    --shadow-sm:4px 4px 0 var(--ink);
+    --font-display:"Unbounded","Arial Black",system-ui,sans-serif;
+    --font-body:"Manrope",system-ui,"Segoe UI",sans-serif;
+    --font-mono:"JetBrains Mono","Courier New",monospace;
+    --header-h:76px;
+    --radius:24px;
+    --max:1320px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.55;
+    overflow-x:hidden;
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body.menu-open{overflow:hidden;}
+  ::selection{background:var(--lime);color:var(--ink);}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  h1,h2,h3,p,ul,figure,blockquote,address{margin:0;}
+  ul{padding:0;list-style:none;}
+  address{font-style:normal;}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px;}
+  .family :focus-visible,.reviews :focus-visible,.booking :focus-visible,.footer :focus-visible,.mobile-menu :focus-visible{outline-color:var(--lime);}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  .svg-sprite{position:absolute;width:0;height:0;overflow:hidden;}
+  .icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;}
+  .icon--fill{fill:currentColor;stroke:none;}
+  .wrap{width:min(var(--max),calc(100% - clamp(32px,8vw,112px)));margin-inline:auto;}
+  section[id],#booking,.demo-note[id]{scroll-margin-top:104px;}
+
+  /* grain + progress */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:9000;
+    pointer-events:none;
+    opacity:.05;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+  }
+  .progress{position:fixed;inset:0 0 auto;height:3px;background:var(--ink);z-index:9500;pointer-events:none;}
+  .progress__bar{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;}
+
+  /* cursor */
+  .cursor-dot,.cursor-ring{
+    position:fixed;
+    top:0;left:0;
+    z-index:10000;
+    pointer-events:none;
+    opacity:0;
+    border-radius:50%;
+    will-change:transform;
+  }
+  .cursor-dot{width:8px;height:8px;background:var(--coral);border:1.5px solid var(--ink);}
+  .cursor-ring{
+    width:34px;height:34px;border:1.5px solid var(--ink);
+    transition:width .18s ease,height .18s ease,background-color .18s ease;
+  }
+  .cursor-ring.is-active{width:56px;height:56px;background:rgba(216,243,74,.35);}
+  .cursor-dot.is-dot-active{background:var(--lime);}
+  @media (pointer:fine){
+    html.cursor-on,html.cursor-on *{cursor:none!important;}
+    .cursor-dot,.cursor-ring{display:block;}
+  }
+  @media not all and (pointer:fine){
+    .cursor-dot,.cursor-ring{display:none!important;}
+  }
+
+  .skip-link{
+    position:fixed;z-index:9999;top:12px;left:12px;
+    padding:10px 16px;background:var(--lime);color:var(--ink);
+    border:var(--line);border-radius:10px;font-weight:800;
+    transform:translateY(-160%);transition:transform .18s ease;
+  }
+  .skip-link:focus{transform:translateY(0);}
+
+  /* shared bits */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--font-mono);
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    padding:6px 12px;
+    background:var(--cream);
+    color:var(--ink);
+    width:fit-content;
+  }
+  .eyebrow__dot{width:7px;height:7px;border-radius:50%;background:var(--coral);border:1px solid var(--ink);flex:0 0 auto;}
+  .eyebrow--light{background:transparent;border-color:rgba(255,247,236,.55);color:var(--cream);}
+  .eyebrow--light .eyebrow__dot{background:var(--lime);border-color:var(--ink);}
+  .eyebrow--ink{background:var(--ink);color:var(--cream);border-color:var(--ink);}
+  .eyebrow--ink .eyebrow__dot{background:var(--lime);border-color:var(--cream);}
+
+  h1,h2,h3,.display{font-family:var(--font-display);font-weight:800;letter-spacing:-.045em;line-height:.92;}
+  .section{padding:clamp(62px,8.4vw,118px) 0;position:relative;overflow:hidden;overflow:clip;}
+  .section-head{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(250px,360px);
+    gap:clamp(20px,4vw,56px);
+    align-items:end;
+    margin-bottom:clamp(30px,4vw,48px);
+  }
+  .section-head h2{font-size:clamp(2.15rem,5.4vw,4.8rem);margin-top:16px;text-wrap:balance;}
+  .section-lead{font-size:.98rem;line-height:1.55;color:var(--muted);max-width:38ch;padding-bottom:6px;}
+  .section-lead--light{color:#E8DCE3;}
+  .mark{position:relative;display:inline-block;z-index:1;white-space:nowrap;}
+  .mark::before{
+    content:"";position:absolute;z-index:-1;left:-.07em;right:-.07em;top:.12em;bottom:.02em;
+    background:var(--lime);transform:rotate(-1.4deg);border-radius:4px;
+  }
+  .mark--coral::before{background:var(--coral);}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 22px;
+    border:var(--line);
+    border-radius:999px;
+    background:var(--coral);
+    color:var(--ink);
+    font-weight:800;
+    font-size:.93rem;
+    line-height:1;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease;
+    min-height:48px;
+    cursor:pointer;
+  }
+  .btn .icon{width:18px;height:18px;}
+  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
+  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);}
+  .btn--lime{background:var(--lime);}
+  .btn--cream{background:var(--cream);}
+  .btn--ghost{background:transparent;box-shadow:4px 4px 0 var(--ink);}
+  .btn--ghost:hover{background:var(--lime);}
+
+  /* header */
+  .site-header{
+    position:sticky;top:0;z-index:200;
+    background:transparent;
+    border-bottom:2px solid transparent;
+    transition:background-color .22s ease,border-color .22s ease,backdrop-filter .22s ease;
+  }
+  .site-header.is-scrolled{
+    background:rgba(255,247,236,.84);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    backdrop-filter:blur(14px) saturate(1.25);
+    border-bottom-color:var(--ink);
+  }
+  .header-inner{
+    display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);
+    min-height:var(--header-h);
+  }
+  .brand{display:inline-flex;align-items:flex-end;gap:9px;line-height:1;flex:0 0 auto;}
+  .brand__word{
+    font-family:var(--font-display);font-weight:900;font-size:clamp(1.18rem,1.55vw,1.55rem);
+    letter-spacing:-.055em;line-height:.8;
+  }
+  .brand__dot{width:9px;height:9px;border-radius:50%;background:var(--coral);border:1.5px solid var(--ink);margin-bottom:4px;}
+  .brand__sub{
+    font-family:var(--font-mono);font-size:.54rem;line-height:1.15;font-weight:700;
+    text-transform:lowercase;letter-spacing:-.01em;border-left:1.5px solid var(--ink);
+    padding-left:8px;margin-bottom:1px;
+  }
+  .nav{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin-left:auto;}
+  .nav a{
+    position:relative;font-size:.84rem;font-weight:700;padding:5px 1px;white-space:nowrap;
+  }
+  .nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--coral);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .18s ease;
+  }
+  .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);}
+  .header-phone{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--font-mono);font-size:.72rem;font-weight:700;white-space:nowrap;
+    padding:6px 4px;margin-left:6px;
+  }
+  .header-phone .icon{width:17px;height:17px;}
+  .header-phone:hover{color:var(--coral);}
+  .header-cta{margin-left:4px;padding:12px 19px;min-height:44px;font-size:.86rem;}
+  .menu-toggle{
+    display:none;place-items:center;width:44px;height:44px;padding:0;
+    border:var(--line);border-radius:50%;background:var(--lime);
+    box-shadow:3px 3px 0 var(--ink);cursor:pointer;flex:0 0 auto;
+  }
+  .menu-toggle .icon{width:22px;height:22px;}
+  .menu-toggle:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink);}
+
+  /* hero */
+  .hero{
+    position:relative;isolation:isolate;overflow:hidden;overflow:clip;
+    padding:clamp(28px,4vw,58px) 0 clamp(38px,5vw,72px);
+  }
+  .hero::before{
+    content:"";position:absolute;z-index:-2;inset:auto auto -30% -18%;
+    width:min(720px,70vw);aspect-ratio:1;border-radius:47% 53% 61% 39%/45% 42% 58% 55%;
+    background:radial-gradient(circle at 42% 38%,rgba(255,77,61,.16),rgba(255,77,61,0) 68%);
+  }
+  .hero__blob{position:absolute;z-index:-1;pointer-events:none;border-radius:50%;opacity:.9;}
+  .hero__blob--coral{width:clamp(140px,16vw,230px);aspect-ratio:1;right:1.5%;top:7%;background:var(--coral);border:2px solid var(--ink);opacity:.95;}
+  .hero__blob--lime{width:clamp(110px,12vw,180px);aspect-ratio:1;left:43%;bottom:-7%;background:var(--lime);border:2px solid var(--ink);opacity:.9;}
+  .hero__blob--dots{
+    width:190px;height:190px;left:4%;top:44%;border:0;opacity:.28;
+    background-image:radial-gradient(var(--ink) 1.2px,transparent 1.35px);
+    background-size:9px 9px;border-radius:0;transform:rotate(9deg);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+    gap:clamp(22px,4vw,54px);align-items:center;
+  }
+  .hero-copy{position:relative;z-index:2;min-width:0;}
+  .hero h1{
+    font-size:clamp(2.85rem,6.35vw,6.35rem);
+    line-height:.84;
+    letter-spacing:-.06em;
+    margin:clamp(16px,2.4vw,26px) 0 0;
+  }
+  .title-line{display:block;padding-bottom:.02em;}
+  .hl{position:relative;display:inline-block;z-index:1;padding:0 .05em;}
+  .hl::before{
+    content:"";position:absolute;z-index:-1;left:-.04em;right:-.04em;top:.1em;bottom:.02em;
+    background:var(--lime);border:1.5px solid var(--ink);border-radius:5px;
+    transform:rotate(-1.8deg);
+  }
+  .hero-sub{
+    max-width:43ch;margin-top:clamp(18px,2.4vw,26px);
+    font-size:clamp(.98rem,1.15vw,1.09rem);line-height:1.55;color:#4A3B43;
+  }
+  .hero-sub strong{font-weight:800;color:var(--ink);}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(20px,2.8vw,30px);}
+  .hero-note{
+    display:flex;align-items:flex-start;gap:8px;margin-top:18px;
+    font-family:var(--font-mono);font-size:.66rem;line-height:1.5;color:#5C4A52;max-width:44ch;
+  }
+  .hero-note .icon{width:16px;height:16px;color:var(--ink);margin-top:2px;}
+
+  .hero-collage{position:relative;min-height:clamp(430px,41vw,570px);isolation:isolate;}
+  .hero-collage::before{
+    content:"";position:absolute;z-index:-1;inset:7% 4% 2% 6%;
+    border:2px dashed rgba(21,14,23,.28);border-radius:44% 56% 48% 52%/54% 44% 56% 46%;
+    transform:rotate(7deg);
+  }
+  .collage-card{
+    position:absolute;border:var(--line);border-radius:24px;overflow:hidden;
+    box-shadow:10px 10px 0 var(--ink);
+    padding:clamp(15px,2vw,24px);
+    transform:rotate(var(--rot,0deg));
+    will-change:transform;
+    z-index:2;
+  }
+  .collage-card .card-float{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;will-change:transform;}
+  .collage-card--family{
+    --rot:-7deg;
+    left:0;top:8%;width:62%;height:72%;
+    background:linear-gradient(150deg,#FF4D3D 0%,#FF4D3D 58%,#FF6C5B 58%,#FF6C5B 100%);
+    color:var(--ink);z-index:3;
+  }
+  .collage-card--lime{
+    --rot:5deg;
+    right:0;top:0;width:50%;height:47%;
+    background:linear-gradient(135deg,#E7FF77 0%,#D8F34A 46%,#CBE63D 100%);
+    color:var(--ink);z-index:4;
+  }
+  .collage-card--plum{
+    --rot:-3deg;
+    right:3%;bottom:0;width:57%;height:40%;
+    background:linear-gradient(145deg,#332033 0%,#241326 55%,#1A0E1C 100%);
+    color:var(--cream);z-index:5;
+  }
+  .card-pattern{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;pointer-events:none;}
+  .collage-card--family .card-pattern{opacity:.5;}
+  .collage-card--lime .card-pattern{opacity:.42;}
+  .collage-card--plum .card-pattern{opacity:.5;}
+  .card-kicker{
+    font-family:var(--font-mono);font-size:.58rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;display:flex;align-items:center;gap:6px;line-height:1.2;
+  }
+  .card-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .card-aster{width:clamp(26px,2.2vw,38px);height:auto;stroke:currentColor;stroke-width:2;fill:none;}
+  .card-title{
+    font-family:var(--font-display);font-weight:900;font-size:clamp(1.05rem,1.55vw,1.65rem);
+    line-height:.95;letter-spacing:-.05em;margin-top:auto;
+  }
+  .card-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+  .card-list li{
+    font-family:var(--font-mono);font-size:.55rem;font-weight:700;text-transform:uppercase;
+    border:1.4px solid currentColor;border-radius:999px;padding:3px 7px;line-height:1.2;
+  }
+  .card-bottom{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    border-top:1.5px solid currentColor;padding-top:9px;margin-top:12px;
+    font-family:var(--font-mono);font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  }
+  .card-number{
+    font-family:var(--font-display);font-weight:900;font-size:clamp(1.95rem,3.4vw,3.5rem);
+    letter-spacing:-.08em;line-height:.8;margin-top:6px;
+  }
+  .card-note{font-size:clamp(.66rem,.78vw,.8rem);line-height:1.35;margin-top:auto;font-weight:600;}
+  .mini-sticker{
+    position:absolute;right:0;bottom:0;
+    font-family:var(--font-mono);font-size:.55rem;font-weight:700;text-transform:uppercase;
+    background:var(--cream);border:1.4px solid var(--ink);border-radius:999px;
+    padding:5px 9px;transform:rotate(-6deg);box-shadow:2px 2px 0 var(--ink);
+  }
+  .card-badge{
+    position:absolute;right:14px;top:12px;
+    display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+    border:1.5px solid currentColor;font-family:var(--font-mono);font-size:.68rem;font-weight:700;
+    transform:rotate(8deg);
+  }
+  .collage-card--plum .card-title{font-size:clamp(.95rem,1.2vw,1.3rem);margin-top:8px;}
+  .collage-card--plum .card-note{margin-top:8px;color:#E6D8E0;font-size:.64rem;}
+
+  .badge{
+    position:absolute;z-index:8;top:-24px;right:-16px;
+    width:clamp(104px,9.6vw,136px);aspect-ratio:1;
+    border-radius:50%;background:var(--lime);border:var(--line);
+    box-shadow:5px 5px 0 var(--ink);
+    display:grid;place-items:center;
+  }
+  .badge__rotor{position:absolute;inset:0;}
+  .badge__rotor svg{width:100%;height:100%;overflow:visible;}
+  .badge__text{
+    font-family:var(--font-mono);font-size:10.2px;font-weight:700;letter-spacing:.02em;
+    fill:var(--ink);text-transform:uppercase;
+  }
+  .badge__center{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative;z-index:2;}
+  .badge__center .icon{width:clamp(18px,1.6vw,24px);height:clamp(18px,1.6vw,24px);stroke-width:2.4;}
+  .badge__center b{font-family:var(--font-mono);font-size:.46rem;text-transform:lowercase;letter-spacing:.02em;}
+
+  /* ticker */
+  .ticker{background:var(--ink);color:var(--cream);border-top:var(--line);border-bottom:var(--line);overflow:hidden;position:relative;z-index:3;}
+  .ticker--lime{background:var(--lime);color:var(--ink);}
+  .ticker__track{display:flex;width:max-content;will-change:transform;}
+  .ticker__group{display:flex;align-items:center;flex:0 0 auto;}
+  .ticker__item{
+    display:inline-flex;align-items:center;gap:18px;padding:12px 18px 12px 0;
+    font-family:var(--font-display);font-weight:800;font-size:clamp(.78rem,1vw,.95rem);
+    text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;line-height:1;
+  }
+  .ticker__item .icon{width:17px;height:17px;color:var(--coral);stroke-width:2.6;}
+  .ticker--lime .ticker__item .icon{color:var(--ink);}
+
+  /* services */
+  .services{background:var(--cream);}
+  .services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px);}
+  .service-reveal{min-width:0;height:100%;}
+  .service-card{height:100%;transform-style:preserve-3d;}
+  .service-inner{
+    height:100%;min-height:clamp(280px,24vw,330px);
+    display:flex;flex-direction:column;
+    background:var(--card-bg,var(--paper));color:var(--card-fg,var(--ink));
+    border:var(--line);border-radius:22px;padding:clamp(19px,2vw,26px);
+    box-shadow:7px 7px 0 var(--ink);
+    transition:transform .18s ease,box-shadow .18s ease;
+    position:relative;overflow:hidden;
+  }
+  .service-card:hover .service-inner{transform:translate(-3px,-5px);box-shadow:12px 13px 0 var(--ink);}
+  .service-card[data-color="lime"] .service-inner{--card-bg:var(--lime);}
+  .service-card[data-color="coral"] .service-inner{--card-bg:var(--coral);}
+  .service-card[data-color="plum"] .service-inner{--card-bg:var(--plum);--card-fg:var(--cream);}
+  .service-card[data-color="cream"] .service-inner{--card-bg:var(--paper);}
+  .service-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .service-num{font-family:var(--font-mono);font-size:.63rem;font-weight:700;opacity:.7;letter-spacing:.08em;padding-top:6px;}
+  .service-icon{
+    display:grid;place-items:center;width:50px;height:50px;border-radius:50%;
+    border:1.8px solid currentColor;background:rgba(255,255,255,.14);
+    transform:rotate(-5deg);
+  }
+  .service-card[data-color="plum"] .service-icon{background:rgba(255,247,236,.08);}
+  .service-icon .icon{width:25px;height:25px;}
+  .service-title{font-size:clamp(1.18rem,1.55vw,1.48rem);line-height:1.02;margin-top:22px;letter-spacing:-.04em;}
+  .service-desc{font-size:.86rem;line-height:1.5;margin-top:9px;opacity:.82;max-width:30ch;}
+  .service-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:22px;}
+  .price-pill{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:var(--font-mono);font-size:.68rem;font-weight:700;white-space:nowrap;
+    border:1.5px solid currentColor;border-radius:999px;padding:6px 10px;line-height:1;
+  }
+  .service-arrow{
+    display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+    border:1.5px solid currentColor;flex:0 0 auto;transition:transform .18s ease;
+  }
+  .service-arrow .icon{width:17px;height:17px;}
+  .service-card:hover .service-arrow{transform:rotate(45deg);}
+  .service-stamp{
+    position:absolute;right:-14px;bottom:-14px;width:80px;height:80px;opacity:.14;
+    transform:rotate(-12deg);pointer-events:none;
+  }
+  .service-stamp svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2;}
+
+  /* family */
+  .family{background:var(--plum);color:var(--cream);}
+  .family .halftone{
+    position:absolute;inset:0;pointer-events:none;opacity:.1;
+    background-image:radial-gradient(var(--cream) 1px,transparent 1.25px);
+    background-size:11px 11px;
+    -webkit-mask-image:linear-gradient(120deg,#000 0%,transparent 48%,#000 100%);
+    mask-image:linear-gradient(120deg,#000 0%,transparent 48%,#000 100%);
+  }
+  .family-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(32px,5vw,72px);align-items:center;position:relative;z-index:2;}
+  .family h2{font-size:clamp(2.15rem,4.9vw,4.5rem);margin-top:16px;}
+  .family h2 .sketch{position:relative;display:inline-block;white-space:nowrap;color:var(--lime);}
+  .sketch svg{
+    position:absolute;left:-3%;right:-2%;width:105%;height:.22em;bottom:-.18em;overflow:visible;pointer-events:none;
+  }
+  .sketch path{fill:none;stroke:var(--coral);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;}
+  .family-copy p{max-width:46ch;color:#E8DCE3;font-size:.98rem;margin-top:18px;}
+  .family-copy p strong{color:var(--cream);font-weight:800;}
+  .family-note{
+    display:flex;gap:12px;align-items:flex-start;max-width:440px;margin-top:26px;
+    border:1.5px solid rgba(255,247,236,.38);border-radius:16px;padding:14px 16px;
+    background:rgba(255,247,236,.055);
+  }
+  .family-note .icon{width:20px;height:20px;color:var(--lime);margin-top:2px;}
+  .family-note p{font-size:.78rem;line-height:1.5;color:#E8DCE3;margin:0;}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,28px);padding:8px 4px 14px;}
+  .chip-rot{transform:rotate(var(--rot,0deg));}
+  .chip{
+    background:var(--chip-bg,var(--cream));color:var(--ink);
+    border:var(--line);border-radius:18px;padding:16px;
+    box-shadow:6px 6px 0 #0B060C;
+    min-height:clamp(138px,13vw,168px);
+    display:flex;flex-direction:column;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .chip:hover{transform:translate(-2px,-4px);box-shadow:8px 10px 0 #0B060C;}
+  .chip[data-color="lime"]{--chip-bg:var(--lime);}
+  .chip[data-color="coral"]{--chip-bg:var(--coral);}
+  .chip[data-color="cream"]{--chip-bg:var(--cream);}
+  .chip__top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
+  .chip__num{font-family:var(--font-mono);font-size:.58rem;font-weight:700;opacity:.65;}
+  .chip h3{font-size:1.08rem;line-height:1;margin-top:auto;letter-spacing:-.035em;}
+  .chip p{font-size:.72rem;line-height:1.42;margin-top:7px;font-weight:600;opacity:.88;}
+  .chip__star{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;}
+  .family-stats{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;
+    border-top:1.5px solid rgba(255,247,236,.28);
+    margin-top:clamp(36px,5vw,64px);padding-top:24px;position:relative;z-index:2;
+  }
+  .stat strong{
+    display:block;font-family:var(--font-display);font-weight:900;color:var(--lime);
+    font-size:clamp(1.65rem,3vw,2.7rem);line-height:1;letter-spacing:-.05em;
+  }
+  .stat span{display:block;font-family:var(--font-mono);font-size:.62rem;line-height:1.35;color:#D9CBD4;margin-top:7px;text-transform:uppercase;letter-spacing:.04em;}
+
+  /* prices */
+  .prices{background:var(--cream);}
+  .price-list{border-top:var(--line);}
+  .price-row{
+    display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 148px 86px;
+    gap:18px;align-items:center;
+    padding:16px 14px;
+    border-bottom:1.5px solid rgba(21,14,23,.28);
+    border-radius:10px;
+    transition:background-color .16s ease,padding-left .16s ease;
+  }
+  .price-row--head{
+    padding-block:10px;border-bottom:var(--line);
+    font-family:var(--font-mono);font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;
+    color:var(--muted);
+  }
+  .price-row:not(.price-row--head):hover{background:var(--lime);padding-left:24px;}
+  .price-row--accent:not(.price-row--head){background:rgba(216,243,74,.3);}
+  .price-name{font-weight:800;font-size:.98rem;line-height:1.3;}
+  .price-desc{font-size:.78rem;line-height:1.4;color:var(--muted);}
+  .price-val{font-family:var(--font-mono);font-weight:700;font-size:.88rem;text-align:right;white-space:nowrap;}
+  .price-time{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);text-align:right;white-space:nowrap;}
+  .price-note{
+    display:flex;gap:16px;align-items:flex-start;margin-top:clamp(24px,3.4vw,38px);
+    border:var(--line);border-radius:18px;background:var(--paper);padding:18px 20px;
+    box-shadow:5px 5px 0 var(--ink);max-width:900px;
+  }
+  .price-note > .icon{width:26px;height:26px;color:var(--coral);stroke-width:2.2;margin-top:2px;}
+  .price-note p{font-size:.84rem;line-height:1.55;color:#40323A;}
+  .price-note p strong{color:var(--ink);font-weight:800;}
+  .price-note__small{font-family:var(--font-mono);font-size:.65rem!important;color:var(--muted)!important;margin-top:6px;text-transform:uppercase;letter-spacing:.03em;}
+
+  /* masters */
+  .masters{background:linear-gradient(180deg,var(--cream) 0%,#F6EBDD 100%);}
+  .masters-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,28px);align-items:stretch;}
+  .master-reveal{min-width:0;}
+  .master-rot{transform:rotate(var(--rot,0deg));height:100%;}
+  .master-card{
+    height:100%;background:var(--paper);border:var(--line);border-radius:22px;
+    padding:clamp(19px,2vw,26px);box-shadow:7px 7px 0 var(--ink);
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+    transition:box-shadow .18s ease;
+  }
+  .master-card:hover{box-shadow:11px 12px 0 var(--ink);}
+  .master-card::after{
+    content:"";position:absolute;right:-30px;bottom:-30px;width:130px;height:130px;
+    border-radius:50%;background:radial-gradient(var(--ink) 1px,transparent 1.3px);
+    background-size:8px 8px;opacity:.1;pointer-events:none;
+  }
+  .master-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .master-avatar{
+    width:clamp(92px,8vw,116px);aspect-ratio:1;border-radius:50%;
+    border:var(--line);display:grid;place-items:center;position:relative;overflow:hidden;
+    background:var(--avatar-bg,var(--lime));box-shadow:3px 3px 0 var(--ink);flex:0 0 auto;
+  }
+  .master-avatar::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(21,14,23,.25) 1px,transparent 1.25px);
+    background-size:7px 7px;opacity:.55;
+  }
+  .master-avatar span{
+    position:relative;z-index:1;font-family:var(--font-display);font-weight:900;
+    font-size:clamp(1.65rem,2.4vw,2.3rem);letter-spacing:-.09em;line-height:1;padding-right:.05em;
+  }
+  .master-years{
+    font-family:var(--font-mono);font-size:.58rem;font-weight:700;text-transform:uppercase;
+    border:1.4px solid var(--ink);border-radius:999px;padding:5px 8px;background:var(--cream);
+    transform:rotate(4deg);white-space:nowrap;
+  }
+  .master-role{font-family:var(--font-mono);font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:20px;}
+  .master-name{font-size:clamp(1.15rem,1.5vw,1.34rem);line-height:1.05;margin-top:6px;letter-spacing:-.04em;}
+  .master-bio{font-size:.81rem;line-height:1.5;color:#4A3B43;margin-top:10px;}
+  .favourite{
+    margin-top:auto;padding-top:18px;
+  }
+  .favourite__box{
+    background:var(--fav-bg,var(--lime));border:1.5px solid var(--ink);border-radius:13px;
+    padding:10px 12px;transform:rotate(-.8deg);
+  }
+  .favourite__label{
+    display:block;font-family:var(--font-mono);font-size:.52rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.08em;opacity:.68;
+  }
+  .favourite__value{display:block;font-weight:800;font-size:.82rem;line-height:1.25;margin-top:3px;}
+
+  /* reviews */
+  .reviews{background:var(--coral);color:var(--ink);}
+  .reviews::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;
+    background-image:radial-gradient(var(--ink) 1.2px,transparent 1.4px);
+    background-size:10px 10px;
+    -webkit-mask-image:radial-gradient(circle at 80% 12%,#000,transparent 55%);
+    mask-image:radial-gradient(circle at 80% 12%,#000,transparent 55%);
+  }
+  .reviews .section-head{position:relative;z-index:1;}
+  .reviews h2{color:var(--ink);}
+  .reviews .section-lead{color:#3C2224;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,32px);align-items:stretch;position:relative;z-index:1;padding:14px 6px 6px;}
+  .review-reveal{min-width:0;height:100%;}
+  .review-sticker{
+    height:100%;display:flex;flex-direction:column;position:relative;
+    background:var(--paper);border:var(--line);border-radius:16px;
+    padding:clamp(22px,2.4vw,30px);
+    box-shadow:8px 8px 0 var(--ink);
+    transform:rotate(var(--rot,0deg));
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .review-sticker:hover{transform:rotate(0deg) translateY(-5px);box-shadow:11px 13px 0 var(--ink);}
+  .review-sticker::before{
+    content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;
+    transform:translateX(-50%) rotate(-3deg);
+    background:var(--tape,var(--lime));opacity:.82;border:1px solid rgba(21,14,23,.18);
+  }
+  .review-stars{display:flex;gap:2px;}
+  .review-stars .icon{width:16px;height:16px;fill:var(--coral);stroke:none;}
+  .review-quote{
+    font-size:.9rem;line-height:1.58;color:#33262D;margin-top:16px;
+  }
+  .review-quote::before{
+    content:"«";font-family:var(--font-display);font-weight:900;font-size:2.2rem;
+    line-height:.1;color:var(--coral);display:block;margin-bottom:12px;
+  }
+  .review-meta{
+    margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:9px;
+    font-family:var(--font-mono);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  }
+  .review-meta::before{content:"";width:22px;height:1.5px;background:var(--ink);}
+  .review-meta span:last-child{color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0;}
+
+  /* contacts */
+  .contacts{background:var(--cream);}
+  .contacts::after{
+    content:"";position:absolute;right:-90px;top:40px;width:330px;height:330px;
+    border-radius:50%;border:2px dashed rgba(21,14,23,.18);pointer-events:none;
+  }
+  .contacts-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,68px);align-items:start;position:relative;z-index:1;}
+  .contact-block{border-top:var(--line);padding-top:18px;margin-top:18px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;}
+  .contact-block:first-of-type{margin-top:0;}
+  .contact-icon{
+    width:38px;height:38px;border-radius:50%;border:1.6px solid var(--ink);display:grid;place-items:center;
+    background:var(--lime);transform:rotate(-4deg);
+  }
+  .contact-icon .icon{width:19px;height:19px;}
+  .contact-kicker{font-family:var(--font-mono);font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+  .contact-address{font-family:var(--font-display);font-weight:800;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.18;letter-spacing:-.04em;margin-top:4px;}
+  .contact-sub{font-size:.78rem;line-height:1.5;color:var(--muted);margin-top:7px;}
+  .contact-phone-link{
+    font-family:var(--font-mono);font-weight:700;font-size:clamp(1rem,1.6vw,1.28rem);
+    line-height:1.2;display:inline-block;margin-top:4px;
+  }
+  .contact-phone-link:hover,.contact-mail-link:hover{color:var(--coral);text-decoration:underline;text-underline-offset:4px;}
+  .contact-mail-link{font-weight:700;font-size:.88rem;overflow-wrap:anywhere;display:inline-block;margin-top:4px;}
+  .contact-hours{font-family:var(--font-mono);font-weight:700;font-size:.86rem;line-height:1.4;margin-top:4px;}
+  .contact-hours span{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:500;color:var(--muted);margin-top:3px;}
+  .one-floor{
+    display:flex;gap:12px;align-items:flex-start;margin-top:26px;
+    background:var(--lime);border:var(--line);border-radius:16px;padding:14px 16px;
+    box-shadow:4px 4px 0 var(--ink);max-width:430px;
+  }
+  .one-floor .icon{width:22px;height:22px;margin-top:1px;}
+  .one-floor p{font-size:.76rem;line-height:1.45;font-weight:600;}
+  .one-floor strong{font-weight:800;}
+
+  .booking{
+    background:var(--plum);color:var(--cream);
+    border:var(--line);border-radius:26px;
+    box-shadow:12px 12px 0 var(--ink);
+    padding:clamp(22px,3.4vw,38px);
+    position:relative;overflow:hidden;
+  }
+  .booking::before{
+    content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;
+    background:var(--coral);opacity:.2;pointer-events:none;
+  }
+  .booking .eyebrow{background:var(--lime);border-color:var(--ink);color:var(--ink);}
+  .booking .eyebrow__dot{background:var(--ink);border-color:var(--lime);}
+  .booking h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1;margin-top:16px;letter-spacing:-.045em;}
+  .booking-intro{font-size:.82rem;line-height:1.5;color:#E2D4DC;margin-top:9px;max-width:36ch;}
+  .booking-form{margin-top:22px;display:grid;gap:14px;position:relative;z-index:1;}
+  .field{display:grid;gap:6px;}
+  .field label{font-family:var(--font-mono);font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#E9DDE4;}
+  .field input,.field select{
+    width:100%;border:2px solid var(--ink);border-radius:10px;
+    background:var(--cream);color:var(--ink);
+    font-family:var(--font-body);font-size:.95rem;font-weight:600;
+    padding:12px 13px;line-height:1.3;min-height:48px;
+    transition:box-shadow .15s ease,background-color .15s ease;
+  }
+  .field input::placeholder{color:#8B7880;font-weight:500;}
+  .field input:focus,.field select:focus{outline:none;box-shadow:0 0 0 3px var(--lime);}
+  .field select{
+    appearance:none;-webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23150E17' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;
+  }
+  .booking-submit{width:100%;margin-top:4px;box-shadow:5px 5px 0 #000;}
+  .booking-submit:hover{box-shadow:2px 2px 0 #000;}
+  .form-note{font-size:.64rem;line-height:1.45;color:#B9A7B2;margin-top:2px;}
+  .form-success{
+    display:flex;gap:11px;align-items:flex-start;
+    background:var(--lime);color:var(--ink);border:2px solid var(--ink);border-radius:12px;
+    padding:12px 14px;margin-top:4px;
+  }
+  .form-success[hidden]{display:none;}
+  .form-success .icon{width:20px;height:20px;margin-top:1px;stroke-width:2.6;}
+  .form-success p{font-size:.8rem;line-height:1.45;font-weight:600;}
+  .form-success small{display:block;font-family:var(--font-mono);font-size:.56rem;font-weight:500;margin-top:3px;opacity:.75;}
+
+  /* footer */
+  .footer{background:var(--ink);color:var(--cream);padding:clamp(48px,6vw,80px) 0 26px;position:relative;overflow:hidden;overflow:clip;}
+  .footer::before{
+    content:"";position:absolute;left:-10%;bottom:-60%;width:70vw;height:70vw;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,77,61,.16),transparent 65%);pointer-events:none;
+  }
+  .footer-top{display:grid;grid-template-columns:minmax(0,1.25fr) .55fr .8fr;gap:clamp(28px,5vw,70px);position:relative;z-index:1;}
+  .footer-word{
+    font-family:var(--font-display);font-weight:900;font-size:clamp(3.4rem,7vw,6.4rem);
+    line-height:.78;letter-spacing:-.075em;display:inline-block;
+  }
+  .footer-word span{color:var(--coral);}
+  .footer-tag{
+    display:flex;align-items:center;gap:10px;margin-top:14px;
+    font-family:var(--font-mono);font-size:.65rem;font-weight:700;text-transform:lowercase;letter-spacing:.02em;color:var(--lime);
+  }
+  .footer-tag .icon{width:17px;height:17px;color:var(--lime);}
+  .footer-desc{font-size:.78rem;line-height:1.55;color:#BDAEB7;max-width:34ch;margin-top:16px;}
+  .footer h3{font-family:var(--font-mono);font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--lime);margin-bottom:14px;}
+  .footer-nav{display:grid;gap:8px;}
+  .footer-nav a{font-size:.82rem;font-weight:600;width:fit-content;position:relative;}
+  .footer-nav a:hover{color:var(--lime);}
+  .footer-contact{font-size:.78rem;line-height:1.6;color:#D3C4CD;display:grid;gap:10px;}
+  .footer-contact a{display:inline-flex;align-items:center;gap:7px;width:fit-content;}
+  .footer-contact a:hover{color:var(--lime);}
+  .footer-contact .icon{width:15px;height:15px;color:var(--lime);}
+  .demo-note{
+    margin-top:clamp(34px,4.4vw,54px);
+    border:1.5px solid rgba(216,243,74,.65);border-radius:14px;
+    padding:13px 16px;display:flex;align-items:flex-start;gap:10px;
+    color:#DED2D9;font-size:.72rem;line-height:1.5;
+    background:rgba(216,243,74,.05);position:relative;z-index:1;
+  }
+  .demo-note .icon{width:17px;height:17px;color:var(--lime);margin-top:2px;}
+  .demo-note strong{color:var(--lime);font-weight:700;}
+  .footer-bottom{
+    display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;
+    border-top:1px solid rgba(255,247,236,.18);margin-top:26px;padding-top:18px;
+    font-family:var(--font-mono);font-size:.56rem;color:#9C8B96;position:relative;z-index:1;
+  }
+  .demo-pill{
+    position:fixed;left:18px;bottom:18px;z-index:150;
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--lime);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;
+    padding:7px 12px;font-family:var(--font-mono);font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+    opacity:.6;box-shadow:3px 3px 0 var(--ink);transition:opacity .18s ease,transform .18s ease;
+  }
+  .demo-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral);border:1px solid var(--ink);}
+  .demo-pill:hover,.demo-pill:focus-visible{opacity:1;transform:translateY(-2px);}
+
+  /* mobile menu */
+  .mobile-menu{
+    position:fixed;inset:0;z-index:600;display:flex;flex-direction:column;
+    background:var(--plum);color:var(--cream);
+    padding:20px clamp(20px,6vw,40px) 28px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .mobile-menu[hidden]{display:none;}
+  .mobile-menu::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;
+    background-image:radial-gradient(var(--cream) 1px,transparent 1.3px);background-size:10px 10px;
+  }
+  .mobile-menu__top{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1;}
+  .mobile-menu__brand{font-family:var(--font-display);font-weight:900;font-size:1.35rem;letter-spacing:-.05em;line-height:1;}
+  .mobile-menu__brand span{color:var(--coral);}
+  .mobile-menu__close{
+    display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+    background:var(--lime);color:var(--ink);border:var(--line);box-shadow:3px 3px 0 #000;cursor:pointer;
+  }
+  .mobile-menu__close .icon{width:20px;height:20px;stroke-width:2.4;}
+  .mobile-nav{display:flex;flex-direction:column;gap:2px;margin:clamp(30px,7vh,70px) 0 26px;position:relative;z-index:1;}
+  .mobile-menu__link{
+    display:flex;align-items:baseline;gap:14px;
+    font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,8.4vw,3.4rem);
+    line-height:1.16;letter-spacing:-.055em;
+    border-bottom:1px solid rgba(255,247,236,.17);
+    padding:8px 0;
+  }
+  .mobile-menu__link span{
+    font-family:var(--font-mono);font-size:.6rem;font-weight:700;color:var(--lime);letter-spacing:.04em;
+  }
+  .mobile-menu__link:hover{color:var(--lime);}
+  .mobile-menu__foot{margin-top:auto;position:relative;z-index:1;display:grid;gap:14px;padding-top:18px;}
+  .mobile-menu__phone{font-family:var(--font-mono);font-weight:700;font-size:1rem;}
+  .mobile-menu__addr{font-size:.76rem;line-height:1.5;color:#D6C7D0;max-width:32ch;}
+  .mobile-menu__cta{width:fit-content;}
+
+  /* responsive */
+  @media (max-width:1180px){
+    .header-phone span{display:none;}
+    .header-phone{width:42px;height:42px;justify-content:center;border:1.5px solid var(--ink);border-radius:50%;background:var(--cream);padding:0;margin-left:0;}
+    .header-phone .icon{width:18px;height:18px;}
+    .header-phone:hover{background:var(--lime);}
+  }
+  @media (max-width:1080px){
+    .nav{display:none;}
+    .header-phone{margin-left:auto;}
+    .header-cta{margin-left:0;}
+    .menu-toggle{display:grid;}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:clamp(30px,5vw,42px);}
+    .hero-copy{max-width:760px;}
+    .hero h1{font-size:clamp(3.1rem,9vw,5.6rem);}
+    .hero-collage{width:min(660px,100%);min-height:clamp(440px,52vw,560px);margin-inline:auto;}
+    .hero__blob--coral{right:2%;top:auto;bottom:5%;width:clamp(130px,16vw,200px);}
+    .hero__blob--lime{left:auto;right:10%;bottom:-4%;}
+    .hero__blob--dots{display:none;}
+    .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .family-grid{grid-template-columns:minmax(0,1fr);gap:44px;}
+    .chips{max-width:720px;}
+    .masters-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .contacts-grid{grid-template-columns:minmax(0,1fr);}
+    .booking{max-width:660px;}
+    .footer-top{grid-template-columns:minmax(0,1.2fr) .55fr .8fr;}
+  }
+  @media (max-width:860px){
+    .section-head{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .section-lead{max-width:52ch;padding-bottom:0;}
+    .masters-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .master-reveal:last-child{grid-column:1/-1;max-width:420px;margin-inline:auto;}
+    .reviews-grid{grid-template-columns:minmax(0,1fr);gap:28px;max-width:620px;margin-inline:auto;}
+    .review-sticker{transform:rotate(0deg);}
+    .footer-top{grid-template-columns:1fr 1fr;gap:36px;}
+    .footer-brand{grid-column:1/-1;}
+    .price-row{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr) 128px;}
+    .price-row--head span:nth-child(4){display:none;}
+    .price-time{display:none;}
+  }
+  @media (max-width:720px){
+    :root{--header-h:66px;}
+    .header-cta{display:none;}
+    .header-phone{margin-left:auto;}
+    .menu-toggle{width:42px;height:42px;}
+    .hero{padding-top:24px;}
+    .hero h1{font-size:clamp(2.9rem,10.6vw,4.4rem);}
+    .hero-sub{font-size:.98rem;}
+    .hero-collage{min-height:430px;}
+    .badge{width:100px;top:-16px;right:0;}
+    .collage-card{border-radius:19px;padding:14px;}
+    .collage-card--family{height:74%;}
+    .collage-card--lime{height:46%;}
+    .collage-card--plum{height:36%;}
+    .card-bottom{display:none;}
+    .card-list{gap:4px;margin-top:8px;}
+    .card-list li{font-size:.47rem;padding:2px 6px;}
+    .card-note{font-size:.58rem;}
+    .collage-card--plum .card-note{display:none;}
+    .collage-card--plum .card-title{font-size:.9rem;}
+    .services-grid{grid-template-columns:minmax(0,1fr);}
+    .service-inner{min-height:0;}
+    .family-stats{grid-template-columns:1fr 1fr;gap:24px 18px;}
+    .price-row{grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:13px 8px;}
+    .price-row--head{display:none;}
+    .price-row .price-name{grid-column:1;grid-row:1;}
+    .price-row .price-val{grid-column:2;grid-row:1;}
+    .price-row .price-desc{grid-column:1/-1;grid-row:2;}
+    .price-row .price-time{display:none;}
+    .price-row:not(.price-row--head):hover{padding-left:14px;}
+    .price-note{flex-direction:column;gap:8px;}
+    .masters-grid{grid-template-columns:minmax(0,1fr);max-width:430px;margin-inline:auto;}
+    .master-reveal:last-child{max-width:none;}
+    .master-rot{transform:none;}
+    .footer-top{grid-template-columns:1fr;gap:30px;}
+    .footer-brand{grid-column:auto;}
+    .footer-word{font-size:clamp(3.2rem,16vw,5rem);}
+    .demo-pill{left:10px;bottom:10px;font-size:.54rem;padding:6px 10px;}
+    .contacts::after{display:none;}
+  }
+  @media (max-width:520px){
+    .hero-actions{flex-direction:column;align-items:stretch;}
+    .hero-actions .btn{width:100%;}
+    .badge{width:82px;top:-18px;left:-4px;right:auto;}
+    .collage-card--family .card-kicker{display:none;}
+    .badge__center .icon{width:16px;height:16px;}
+    .badge__center b{font-size:.4rem;}
+    .hero-collage{min-height:400px;}
+    .collage-card--family{width:64%;}
+    .collage-card--lime{width:49%;}
+    .collage-card--plum{width:59%;}
+    .chips{grid-template-columns:1fr;gap:16px;max-width:380px;}
+    .chip-rot{--rot:0deg!important;transform:none;}
+    .chip{min-height:0;}
+    .one-floor{max-width:none;}
+    .footer-bottom{flex-direction:column;gap:6px;}
+  }
+  @media (min-width:1600px){
+    .hero-grid{gap:70px;}
+    .hero-collage{min-height:600px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{
+      animation-duration:.001ms!important;
+      animation-iteration-count:1!important;
+      transition-duration:.001ms!important;
+      scroll-behavior:auto!important;
+    }
+    .collage-card,.chip-rot,.review-sticker,.master-rot{transform:rotate(0deg);}
+  }
+</style>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-comb" viewBox="0 0 24 24"><path d="M4 8h16v3H4z"/><path d="M6 8V3M9 8V3M12 8V3M15 8V3M18 8V3"/><path d="M4 11v5a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.8 4.6 6 7.8 6 10.6A6 6 0 0 1 6 13.6C6 10.8 8.2 7.6 12 3Z"/><path d="M9.5 14.2a2.8 2.8 0 0 0 2.5 2.4"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="11" cy="7.5" r="3"/><path d="M5.6 20c.4-3.6 2.5-5.6 5.4-5.6s5 2 5.4 5.6"/><path d="m18.6 4 .6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></symbol>
+  <symbol id="i-nails" viewBox="0 0 24 24"><path d="M9 9h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><path d="M10 9V6h4v3M10 13h4"/></symbol>
+  <symbol id="i-face" viewBox="0 0 24 24"><path d="M12 3c4.4 0 7 3 7 7v2a7 7 0 0 1-7 7 7 7 0 0 1-7-7v-2c0-4 2.6-7 7-7Z"/><path d="M9 11h.01M15 11h.01M9.5 15c1.5 1 3.5 1 5 0"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="m15 3 6 6-8 8-6-6 8-8Z"/><path d="m7 11-3 9 9-3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a14 14 0 0 0 6.5 6.5l1.5-2 4 1.5v3a2.5 2.5 0 0 1-2.8 2.5C10.5 19.2 4.8 13.5 4 6.8A2.5 2.5 0 0 1 6.5 3Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.8 7-11a7 7 0 1 0-14 0c0 5.2 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.4l3.2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3-5.7-3.1-5.7 3.1 1.2-6.3L2.8 9.3l6.4-.8z"/></symbol>
+  <symbol id="i-asterisk" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.8c.7 4.6 2.6 6.5 7.2 7.2-4.6.7-6.5 2.6-7.2 7.2-.7-4.6-2.6-6.5-7.2-7.2 4.6-.7 6.5-2.6 7.2-7.2Z"/><path d="M19 16.5c.3 1.9 1 2.6 2.9 2.9-1.9.3-2.6 1-2.9 2.9-.3-1.9-1-2.6-2.9-2.9 1.9-.3 2.6-1 2.9-2.9Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21"/><path d="M3 21h18M14.5 12h.01"/></symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"><span class="progress__bar" id="progressBar"></span></div>
+
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Follow Beauty Family — в начало страницы">
+      <span class="brand__word">FOLLOW</span>
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span class="brand__sub">beauty<br>family</span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#family">Семья</a>
+      <a href="#masters">Мастера</a>
+      <a href="#prices">Цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="header-phone" href="tel:+79830646204" aria-label="Позвонить: +7 983 064-62-04">
+      <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+      <span>+7 983 064-62-04</span>
+    </a>
+
+    <a class="btn header-cta" href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <div class="hero__blob hero__blob--coral" data-parallax="-16" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--lime" data-parallax="12" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--dots" data-parallax="-8" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-hero-anim><span class="eyebrow__dot" aria-hidden="true"></span> семейная студия · Москва · 1 этаж</p>
+
+          <h1 id="heroTitle">
+            <span class="title-line">Красота</span>
+            <span class="title-line">для всей</span>
+            <span class="title-line"><span class="hl">семьи</span></span>
+          </h1>
+
+          <p class="hero-sub" data-hero-anim>Стрижка, уход и немного смелости — для мамы, папы, детей и подростков. <strong>Без пафоса, с вниманием</strong> и без вопроса «а вы точно уверены?».</p>
+
+          <div class="hero-actions" data-hero-anim>
+            <a class="btn" href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+            <a class="btn btn--ghost" href="#services">Услуги и цены <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+          </div>
+
+          <p class="hero-note" data-hero-anim>
+            <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+            <span>Первый этаж, коляска помещается. Чай и какао — за наш счёт.</span>
+          </p>
+        </div>
+
+        <div class="hero-collage" aria-hidden="true">
+          <div class="collage-card collage-card--family" data-hero-card data-rot="-7">
+            <svg class="card-pattern" viewBox="0 0 300 360" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="dotsFamily" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.5" fill="#150E17" opacity=".26"></circle>
+                </pattern>
+              </defs>
+              <rect width="300" height="360" fill="url(#dotsFamily)"></rect>
+            </svg>
+            <div class="card-float">
+              <div class="card-top">
+                <p class="card-kicker">family pass · 001</p>
+              </div>
+              <p class="card-title">Можно<br>всей семьёй</p>
+              <ul class="card-list">
+                <li>мама</li><li>папа</li><li>дети</li><li>подростки</li>
+              </ul>
+              <div class="card-bottom"><span>01</span><span>семейный визит</span></div>
+            </div>
+          </div>
+
+          <div class="collage-card collage-card--lime" data-hero-card data-rot="5">
+            <svg class="card-pattern" viewBox="0 0 260 240" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <pattern id="linesLime" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="18" stroke="#150E17" stroke-width="1.4" opacity=".18"></line>
+                </pattern>
+              </defs>
+              <rect width="260" height="240" fill="url(#linesLime)"></rect>
+            </svg>
+            <div class="card-float">
+              <p class="card-kicker">работаем с 2019</p>
+              <p class="card-number">2019</p>
+              <p class="card-note">не просто салон,<br>а семейная привычка</p>
+              <span class="mini-sticker">Москва</span>
+            </div>
+          </div>
+
+          <div class="collage-card collage-card--plum" data-hero-card data-rot="-3">
+            <svg class="card-pattern" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-10 40c50 35 90-35 140 0s100 30 180-10M-10 90c50 35 90-35 140 0s100 30 180-10M-10 140c50 35 90-35 140 0s100 30 180-10" fill="none" stroke="#D8F34A" stroke-width="1.3" opacity=".26"></path>
+            </svg>
+            <div class="card-float">
+              <p class="card-kicker">детские стрижки</p>
+              <span class="card-badge">3+</span>
+              <p class="card-title">Без слёз<br>и уговоров</p>
+              <p class="card-note">Мультик, наклейка и зеркало в форме облака.</p>
+            </div>
+          </div>
+
+          <div class="badge" data-hero-anim>
+            <div class="badge__rotor">
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <defs>
+                  <path id="badgePath" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"></path>
+                </defs>
+                <text class="badge__text"><textPath href="#badgePath" startOffset="0" textLength="326" lengthAdjust="spacing">С 2019 · МОСКВА · FOLLOW BEAUTY · </textPath></text>
+              </svg>
+            </div>
+            <span class="badge__center">
+              <svg class="icon" aria-hidden="true"><use href="#i-asterisk"></use></svg>
+              <b>family</b>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track" data-marquee="forward">
+      <div class="ticker__group">
+        <span class="ticker__item">Стрижки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Окрашивание <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Маникюр <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Детские стрижки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Уходы <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Визаж <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+      </div>
+      <div class="ticker__group">
+        <span class="ticker__item">Стрижки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Окрашивание <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Маникюр <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Детские стрижки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Уходы <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Визаж <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section services" id="services" aria-labelledby="servicesTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> 01 — услуги</p>
+          <h2 id="servicesTitle">Что делаем <span class="mark">хорошо</span></h2>
+        </div>
+        <p class="section-lead">Шесть причин зайти. Все — с честной ценой, без «от 500 ₽» звёздочек и без «а вы точно хотите?».</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-reveal" data-reveal>
+          <article class="service-card" data-color="cream" data-tilt>
+            <div class="service-inner">
+              <div class="service-top">
+                <span class="service-num">01</span>
+                <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-comb"></use></svg></span>
+              </div>
+              <h3 class="service-title">Женские стрижки</h3>
+              <p class="service-desc">Форма, которая живёт без укладки по утрам. Обсуждаем, показываем и не режем «на своё усмотрение».</p>
+              <div class="service-foot">
+                <span class="price-pill">от 3 200 ₽</span>
+                <span class="service-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+              </div>
+              <span class="service-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-asterisk"></use></svg></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="service-reveal" data-reveal>
+          <article class="service-card" data-color="lime" data-tilt>
+            <div class="service-inner">
+              <div class="service-top">
+                <span class="service-num">02</span>
+                <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"></use></svg></span>
+              </div>
+              <h3 class="service-title">Окрашивание</h3>
+              <p class="service-desc">Блонд, тотал, балаяж — без «зелени» и сюрпризов. Сначала прядь, потом всё остальное.</p>
+              <div class="service-foot">
+                <span class="price-pill">от 4 500 ₽</span>
+                <span class="service-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+              </div>
+              <span class="service-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-asterisk"></use></svg></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="service-reveal" data-reveal>
+          <article class="service-card" data-color="coral" data-tilt>
+            <div class="service-inner">
+              <div class="service-top">
+                <span class="service-num">03</span>
+                <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-child"></use></svg></span>
+              </div>
+              <h3 class="service-title">Детские стрижки</h3>
+              <p class="service-desc">С мультиком, без слёз и уговоров. С трёх лет и до первого «мам, я сам выберу».</p>
+              <div class="service-foot">
+                <span class="price-pill">от 1 800 ₽</span>
+                <span class="service-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+              </div>
+              <span class="service-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-asterisk"></use></svg></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="service-reveal" data-reveal>
+          <article class="service-card" data-color="plum" data-tilt>
+            <div class="service-inner">
+              <div class="service-top">
+                <span class="service-num">04</span>
+                <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-nails"></use></svg></span>
+              </div>
+              <h3 class="service-title">Маникюр</h3>
+              <p class="service-desc">Покрытие, укрепление и френч с характером. Стойкость проверяем посудой и клавиатурой.</p>
+              <div class="service-foot">
+                <span class="price-pill">от 2 900 ₽</span>
+                <span class="service-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+              </div>
+              <span class="service-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-asterisk"></use></svg></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="service-reveal" data-reveal>
+          <article class="service-card" data-color="lime" data-tilt>
+            <div class="service-inner">
+              <div class="service-top">
+                <span class="service-num">05</span>
+                <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-face"></use></svg></span>
+              </div>
+              <h3 class="service-title">Уход за лицом</h3>
+              <p class="service-desc">Чистки и уходы, после которых не хочется прятаться за тональным кремом. И не нужно.</p>
+              <div class="service-foot">
+                <span class="price-pill">от 3 800 ₽</span>
+                <span class="service-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+              </div>
+              <span class="service-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-asterisk"></use></svg></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="service-reveal" data-reveal>
+          <article class="service-card" data-color="cream" data-tilt>
+            <div class="service-inner">
+              <div class="service-top">
+                <span class="service-num">06</span>
+                <span class="service-icon"><svg class="icon" aria-hidden="true"><use href="#i-brush"></use></svg></span>
+              </div>
+              <h3 class="service-title">Визаж</h3>
+              <p class="service-desc">На свидание, выпускной и семейный праздник. Делаем так, чтобы на фото были вы, а не макияж.</p>
+              <div class="service-foot">
+                <span class="price-pill">от 3 000 ₽</span>
+                <span class="service-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"></use></svg></span>
+              </div>
+              <span class="service-stamp" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-asterisk"></use></svg></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section family" id="family" aria-labelledby="familyTitle">
+    <div class="halftone" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="family-grid">
+        <div class="family-copy" data-reveal>
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__dot" aria-hidden="true"></span> 02 — для всей семьи</p>
+          <h2 id="familyTitle">Семья — это когда <span class="sketch">вместе<svg viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M4 15c42-14 74 9 116 3 42-6 60-16 104-3 28 8 50 6 92-6"></path></svg></span></h2>
+          <p>С 2019 года мы в Некрасовке. Пока один стрижётся, остальные пьют какао и листают журналы. <strong>Без спешки и без «подождите за дверью»</strong>.</p>
+          <p>Можно прийти по одному, а можно всей семьёй и занять диван. Мы не делим гостей на «мам», «пап» и «детей» — просто подбираем каждому своё.</p>
+          <div class="family-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+            <p>Семейная среда — скидка 10% на вторую услугу в один день. Потому что вместе и дешевле, и веселее.</p>
+          </div>
+        </div>
+
+        <div class="chips" data-reveal>
+          <div class="chip-rot" style="--rot:-3deg">
+            <article class="chip" data-color="coral">
+              <div class="chip__top"><span class="chip__num">01</span><svg class="chip__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"></use></svg></div>
+              <h3>Маме</h3>
+              <p>Час тишины и форма, которую легко повторить дома.</p>
+            </article>
+          </div>
+          <div class="chip-rot" style="--rot:2.5deg">
+            <article class="chip" data-color="lime">
+              <div class="chip__top"><span class="chip__num">02</span><svg class="chip__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"></use></svg></div>
+              <h3>Папе</h3>
+              <p>Стрижка без «как обычно» и разговоров про футбол. Хотя можно и про футбол.</p>
+            </article>
+          </div>
+          <div class="chip-rot" style="--rot:-2deg">
+            <article class="chip" data-color="cream">
+              <div class="chip__top"><span class="chip__num">03</span><svg class="chip__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"></use></svg></div>
+              <h3>Детям</h3>
+              <p>Первая стрижка — с мультиком, наклейкой и без слёз.</p>
+            </article>
+          </div>
+          <div class="chip-rot" style="--rot:3deg">
+            <article class="chip" data-color="coral">
+              <div class="chip__top"><span class="chip__num">04</span><svg class="chip__star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"></use></svg></div>
+              <h3>Подросткам</h3>
+              <p>Цвет, который разрешают в школе. Почти.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="family-stats" data-reveal>
+        <div class="stat"><strong data-count="6">6</strong><span>лет вместе</span></div>
+        <div class="stat"><strong data-count="2400" data-suffix="+">2 400+</strong><span>стрижек и укладок</span></div>
+        <div class="stat"><strong data-count="4">4</strong><span>мастера в команде</span></div>
+        <div class="stat"><strong>1</strong><span>этаж — без лифта</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker ticker--lime" aria-hidden="true">
+    <div class="ticker__track" data-marquee="reverse">
+      <div class="ticker__group">
+        <span class="ticker__item">Мама <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Папа <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Дети <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Подростки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Бабушки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Дедушки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+      </div>
+      <div class="ticker__group">
+        <span class="ticker__item">Мама <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Папа <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Дети <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Подростки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Бабушки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+        <span class="ticker__item">Дедушки <svg class="icon"><use href="#i-asterisk"></use></svg></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section prices" id="prices" aria-labelledby="pricesTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> 03 — цены</p>
+          <h2 id="pricesTitle">Прайс без <span class="mark">сюрпризов</span></h2>
+        </div>
+        <p class="section-lead">Цены «от» — потому что длина, густота и прошлый опыт окрашивания у всех разные. Точную сумму называем до начала работы.</p>
+      </div>
+
+      <div class="price-list" data-reveal>
+        <div class="price-row price-row--head" aria-hidden="true">
+          <span>Услуга</span><span>Детали</span><span>Цена</span><span>Время</span>
+        </div>
+
+        <div class="price-row">
+          <span class="price-name">Женская стрижка</span>
+          <span class="price-desc">форма, мытьё, укладка</span>
+          <span class="price-val">от 3 200 ₽</span>
+          <span class="price-time">60 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Мужская стрижка</span>
+          <span class="price-desc">машинка или ножницы</span>
+          <span class="price-val">от 2 200 ₽</span>
+          <span class="price-time">45 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Детская стрижка</span>
+          <span class="price-desc">3–12 лет, с мультиком</span>
+          <span class="price-val">от 1 800 ₽</span>
+          <span class="price-time">30 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Окрашивание в один тон</span>
+          <span class="price-desc">стойкая краска, уход</span>
+          <span class="price-val">от 4 500 ₽</span>
+          <span class="price-time">120 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Балаяж / шатуш</span>
+          <span class="price-desc">растяжка цвета, тонирование</span>
+          <span class="price-val">от 7 500 ₽</span>
+          <span class="price-time">180 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Маникюр с покрытием</span>
+          <span class="price-desc">гель-лак, укрепление</span>
+          <span class="price-val">от 2 900 ₽</span>
+          <span class="price-time">90 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Педикюр</span>
+          <span class="price-desc">аппаратный, с покрытием</span>
+          <span class="price-val">от 3 500 ₽</span>
+          <span class="price-time">90 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Уход за лицом</span>
+          <span class="price-desc">чистка, массаж, маска</span>
+          <span class="price-val">от 3 800 ₽</span>
+          <span class="price-time">60 мин</span>
+        </div>
+        <div class="price-row">
+          <span class="price-name">Визаж</span>
+          <span class="price-desc">дневной или вечерний</span>
+          <span class="price-val">от 3 000 ₽</span>
+          <span class="price-time">45 мин</span>
+        </div>
+        <div class="price-row price-row--accent">
+          <span class="price-name">Семейная стрижка</span>
+          <span class="price-desc">два человека подряд</span>
+          <span class="price-val">от 4 900 ₽</span>
+          <span class="price-time">90 мин</span>
+        </div>
+      </div>
+
+      <div class="price-note" data-reveal>
+        <svg class="icon" aria-hidden="true"><use href="#i-asterisk"></use></svg>
+        <div>
+          <p><strong>Финальная цена — после консультации.</strong> Длина, густота, предыдущее окрашивание и ваша готовность к экспериментам влияют на стоимость. Мы называем точную сумму до начала работы — и не меняем её по ходу.</p>
+          <p class="price-note__small">Оплата картой, наличными и «мама, я тебе переведу». Семейная среда: −10% на вторую услугу в один день.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section masters" id="masters" aria-labelledby="mastersTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> 04 — мастера</p>
+          <h2 id="mastersTitle">Те, к кому <span class="mark mark--coral">возвращаются</span></h2>
+        </div>
+        <p class="section-lead">Небольшая команда, которая знает ваших детей по именам. И ваши любимые стрижки — тоже.</p>
+      </div>
+
+      <div class="masters-grid">
+        <div class="master-reveal" data-reveal>
+          <div class="master-rot" style="--rot:-1.4deg">
+            <article class="master-card" data-tilt>
+              <div class="master-top">
+                <div class="master-avatar" style="--avatar-bg:var(--lime)"><span>АМ</span></div>
+                <span class="master-years">9 лет опыта</span>
+              </div>
+              <p class="master-role">стилист-колорист</p>
+              <h3 class="master-name">Алиса Морозова</h3>
+              <p class="master-bio">Любит сложный блонд, честные разговоры и когда гость уходит с «я так и хотела». Умеет объяснить, почему «просто осветлить» — это не просто.</p>
+              <div class="favourite">
+                <div class="favourite__box" style="--fav-bg:var(--lime)">
+                  <span class="favourite__label">любимая процедура</span>
+                  <strong class="favourite__value">сложный блонд без «желтизны»</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="master-reveal" data-reveal>
+          <div class="master-rot" style="--rot:1.2deg">
+            <article class="master-card" data-tilt>
+              <div class="master-top">
+                <div class="master-avatar" style="--avatar-bg:var(--coral)"><span>КВ</span></div>
+                <span class="master-years">7 лет опыта</span>
+              </div>
+              <p class="master-role">мастер маникюра</p>
+              <h3 class="master-name">Ксения Ветрова</h3>
+              <p class="master-bio">Считает, что френч тоже бывает с характером. Делает укрепление, которое переживает посуду, клавиатуру и ремонт. Проверено.</p>
+              <div class="favourite">
+                <div class="favourite__box" style="--fav-bg:var(--coral)">
+                  <span class="favourite__label">любимая процедура</span>
+                  <strong class="favourite__value">френч с тонкой линией</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="master-reveal" data-reveal>
+          <div class="master-rot" style="--rot:-.8deg">
+            <article class="master-card" data-tilt>
+              <div class="master-top">
+                <div class="master-avatar" style="--avatar-bg:var(--cream)"><span>МБ</span></div>
+                <span class="master-years">5 лет опыта</span>
+              </div>
+              <p class="master-role">барбер · детский мастер</p>
+              <h3 class="master-name">Мирон Белов</h3>
+              <p class="master-bio">Стрижёт и взрослых, и детей. Знает, как договориться с первоклассником, и как сделать так, чтобы «чуть-чуть с боков» выглядело отлично.</p>
+              <div class="favourite">
+                <div class="favourite__box" style="--fav-bg:var(--cream)">
+                  <span class="favourite__label">любимая процедура</span>
+                  <strong class="favourite__value">детская стрижка с разговором</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow eyebrow--cream"><span class="eyebrow__dot" aria-hidden="true"></span> 05 — отзывы</p>
+          <h2 id="reviewsTitle">Говорят <span class="mark">гости</span></h2>
+        </div>
+        <p class="section-lead">Без отредактированных восторгов. Только то, что нам говорили на кассе, пока искали карту.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-reveal" data-reveal>
+          <figure class="review-sticker" style="--rot:-2deg;--tape:var(--lime)">
+            <div class="review-stars" role="img" aria-label="Оценка 5 из 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            </div>
+            <blockquote class="review-quote">Пришли с дочкой на её первую стрижку. Ушли обе счастливые: дочь — с чёлкой, я — с укладкой. Записались на следующую всей семьёй.</blockquote>
+            <figcaption class="review-meta"><span>Ольга</span><span>мама, 34</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="review-reveal" data-reveal>
+          <figure class="review-sticker" style="--rot:1.6deg;--tape:var(--cream)">
+            <div class="review-stars" role="img" aria-label="Оценка 5 из 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            </div>
+            <blockquote class="review-quote">Мужская стрижка здесь — единственное место, где я не говорю «покороче». Сами попадают в форму, которая мне идёт. Хожу третий год.</blockquote>
+            <figcaption class="review-meta"><span>Дмитрий</span><span>папа, 41</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="review-reveal" data-reveal>
+          <figure class="review-sticker" style="--rot:-1.2deg;--tape:var(--lime)">
+            <div class="review-stars" role="img" aria-label="Оценка 5 из 5">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+              <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+            </div>
+            <blockquote class="review-quote">Мама, папа и двое подростков — за два часа. Никто не скучал, младший пил какао, старший вышел с цветом, который «наконец-то нормальный».</blockquote>
+            <figcaption class="review-meta"><span>Семья Ковалёвы</span><span>в полном составе</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contacts" id="contacts" aria-labelledby="contactsTitle">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> 06 — контакты</p>
+          <h2 id="contactsTitle">Как дойти <span class="mark">и записаться</span></h2>
+        </div>
+        <p class="section-lead">Мы на первом этаже — заходите, даже если просто мимо. Если потеряетесь, позвоните: встретим у входа.</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contact-info" data-reveal>
+          <div class="contact-block">
+            <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+            <div>
+              <p class="contact-kicker">адрес</p>
+              <address class="contact-address">Москва,<br>проспект Защитников Москвы, 9 к1</address>
+              <p class="contact-sub">7 минут пешком от метро «Некрасовка». Вход со стороны проспекта, парковка во дворе.</p>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
+            <div>
+              <p class="contact-kicker">телефон</p>
+              <a class="contact-phone-link" href="tel:+79830646204">+7 983 064-62-04</a>
+              <p class="contact-sub">Звонки и WhatsApp — отвечаем, даже когда все кресла заняты.</p>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+            <div>
+              <p class="contact-kicker">почта</p>
+              <a class="contact-mail-link" href="mailto:salon_krasoty_fantasy@mail.ru">salon_krasoty_fantasy@mail.ru</a>
+              <p class="contact-sub">Для вопросов, идей и семейных фото — мы любим смотреть.</p>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <span class="contact-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+            <div>
+              <p class="contact-kicker">часы работы</p>
+              <p class="contact-hours">ежедневно 10:00–21:00 <span>детские стрижки — до 20:00</span></p>
+            </div>
+          </div>
+
+          <div class="one-floor">
+            <svg class="icon" aria-hidden="true"><use href="#i-door"></use></svg>
+            <p><strong>1 этаж, без ступенек и лифтов.</strong> Коляска помещается, велосипед тоже. Если нужна помощь — просто скажите.</p>
+          </div>
+        </div>
+
+        <div class="booking" id="booking" data-reveal>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> запись онлайн</p>
+          <h3>Оставьте телефон</h3>
+          <p class="booking-intro">Перезвоним в течение дня, подберём время и мастера. Без ботов и бесконечных «ваш звонок очень важен».</p>
+
+          <form class="booking-form" id="bookingForm" novalidate>
+            <div class="field">
+              <label for="clientName">Ваше имя</label>
+              <input id="clientName" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Как к вам обращаться">
+            </div>
+            <div class="field">
+              <label for="clientPhone">Телефон</label>
+              <input id="clientPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" placeholder="+7 (___) ___-__-__">
+            </div>
+            <div class="field">
+              <label for="clientService">Что хотите сделать</label>
+              <select id="clientService" name="service" required>
+                <option value="" disabled selected>Выберите услугу</option>
+                <option value="Женские стрижки">Женские стрижки</option>
+                <option value="Окрашивание">Окрашивание</option>
+                <option value="Детские стрижки">Детские стрижки</option>
+                <option value="Маникюр">Маникюр</option>
+                <option value="Уход за лицом">Уход за лицом</option>
+                <option value="Визаж">Визаж</option>
+                <option value="Семейный визит">Семейный визит</option>
+              </select>
+            </div>
+            <button class="btn btn--lime booking-submit" type="submit">Отправить <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Это демо-макет — заявка никуда не отправляется.</p>
+            <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+              <p>Спасибо<span id="successName"></span>! Мы бы перезвонили в течение дня, чтобы подобрать время.<small>Это демо: данные не отправлены.</small></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="footer-word" aria-hidden="true">FOLLOW<span>.</span></p>
+        <p class="footer-tag"><svg class="icon" aria-hidden="true"><use href="#i-asterisk"></use></svg> beauty family · студия красоты</p>
+        <p class="footer-desc">Семейная студия в Некрасовке. Стрижки, цвет, ногти и уходы для всех, кто помещается на наш диван.</p>
+      </div>
+
+      <div>
+        <h3>Навигация</h3>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#services">Услуги</a>
+          <a href="#family">Семья</a>
+          <a href="#masters">Мастера</a>
+          <a href="#prices">Цены</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+
+      <div>
+        <h3>Связаться</h3>
+        <div class="footer-contact">
+          <a href="tel:+79830646204"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> +7 983 064-62-04</a>
+          <a href="mailto:salon_krasoty_fantasy@mail.ru"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> salon_krasoty_fantasy@mail.ru</a>
+          <span>Москва, проспект Защитников Москвы, 9 к1<br>1 этаж · ежедневно 10:00–21:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-note" id="demo-note">
+      <svg class="icon" aria-hidden="true"><use href="#i-asterisk"></use></svg>
+      <p><strong>Демонстрационный макет, не официальный сайт компании.</strong> Цены, отзывы, имена мастеров и формы — вымышленные, для показа дизайна. Реальные контакты: +7 983 064-62-04, salon_krasoty_fantasy@mail.ru.</p>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2019—2026 Follow Beauty Family</span>
+      <span>Москва · проспект Защитников Москвы, 9 к1</span>
+      <span>Демо-проект: дизайн и вёрстка</span>
+    </div>
+  </div>
+</footer>
+
+<a class="demo-pill" href="#demo-note" aria-label="Демонстрационный макет — перейти к пояснению">Демо-макет</a>
+
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Меню сайта" aria-hidden="true" hidden>
+  <div class="mobile-menu__top">
+    <span class="mobile-menu__brand" aria-hidden="true">FOLLOW<span>.</span></span>
+    <button class="mobile-menu__close" id="menuClose" type="button" aria-label="Закрыть меню">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Мобильная навигация">
+    <a class="mobile-menu__link" href="#services"><span>01</span>Услуги</a>
+    <a class="mobile-menu__link" href="#family"><span>02</span>Семья</a>
+    <a class="mobile-menu__link" href="#masters"><span>03</span>Мастера</a>
+    <a class="mobile-menu__link" href="#prices"><span>04</span>Цены</a>
+    <a class="mobile-menu__link" href="#contacts"><span>05</span>Контакты</a>
+  </nav>
+
+  <div class="mobile-menu__foot">
+    <a class="mobile-menu__phone" href="tel:+79830646204">+7 983 064-62-04</a>
+    <p class="mobile-menu__addr">Москва, проспект Защитников Москвы, 9 к1<br>1 этаж · ежедневно 10:00–21:00</p>
+    <a class="btn btn--lime mobile-menu__cta" href="#booking">Записаться <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+  </div>
+</div>
+
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/vanilla-tilt.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var hasGSAP = typeof window.gsap !== 'undefined';
+  var hasST = typeof window.ScrollTrigger !== 'undefined';
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  if (hasGSAP && hasST) {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  /* sticky header state */
+  var header = $('#header');
+  function onScrollHeader() {
+    if (!header) return;
+    if (window.scrollY > 8) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  }
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  onScrollHeader();
+
+  /* scroll progress */
+  if (hasGSAP && hasST) {
+    gsap.set('#progressBar', { scaleX: 0, transformOrigin: '0% 50%' });
+    gsap.to('#progressBar', {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.25 }
+    });
+  } else {
+    var bar = $('#progressBar');
+    window.addEventListener('scroll', function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+    }, { passive: true });
+  }
+
+  /* hero entrance + collage parallax + tickers + sticker */
+  if (hasGSAP && !reduce) {
+    var heroCopy = $$('[data-hero-anim]');
+    var heroCards = $$('[data-hero-card]');
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.08 });
+
+    tl.fromTo('.hero .eyebrow', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 })
+      .fromTo('.title-line', { y: 70, rotation: 1.6, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.95, stagger: 0.09, ease: 'expo.out' }, '-=0.35')
+      .fromTo('.hero-sub', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, '-=0.52')
+      .fromTo('.hero-actions', { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, '-=0.5')
+      .fromTo('.hero-note', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 }, '-=0.42')
+      .fromTo(heroCards, {
+        y: 110,
+        scale: 0.76,
+        opacity: 0,
+        rotation: function (i) { return parseFloat(heroCards[i].getAttribute('data-rot')) + (i % 2 ? 16 : -16); }
+      }, {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        rotation: function (i) { return parseFloat(heroCards[i].getAttribute('data-rot')); },
+        duration: 1.35,
+        stagger: 0.13,
+        ease: 'elastic.out(1, 0.55)'
+      }, '-=0.55')
+      .fromTo('.badge', { scale: 0, rotation: -130, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.9, ease: 'back.out(2.1)' }, '-=0.95');
+
+    /* keep the unused variable intentional for older browsers */
+    void heroCopy;
+
+    gsap.to('.badge__rotor', { rotation: 360, duration: 32, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+
+    $$('.collage-card .card-float').forEach(function (el, i) {
+      gsap.to(el, {
+        y: i % 2 ? -7 : 7,
+        rotation: i % 2 ? 0.8 : -0.8,
+        duration: 4.2 + i * 0.8,
+        yoyo: true,
+        repeat: -1,
+        ease: 'sine.inOut',
+        delay: 1.7
+      });
+    });
+
+    $$('[data-parallax]').forEach(function (el) {
+      var amount = parseFloat(el.getAttribute('data-parallax')) || 14;
+      gsap.to(el, {
+        yPercent: amount,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+    });
+
+    /* marquees: duplicate track, move exactly one copy for a seamless loop */
+    $$('[data-marquee]').forEach(function (track) {
+      var reverse = track.getAttribute('data-marquee') === 'reverse';
+      if (reverse) {
+        gsap.fromTo(track, { xPercent: -50 }, {
+          xPercent: 0, duration: 30, ease: 'none', repeat: -1,
+          modifiers: { xPercent: gsap.utils.wrap(-50, 0) }
+        });
+      } else {
+        gsap.fromTo(track, { xPercent: 0 }, {
+          xPercent: -50, duration: 26, ease: 'none', repeat: -1
+        });
+      }
+    });
+  }
+
+  /* scroll reveals */
+  if (hasGSAP && hasST && !reduce) {
+    gsap.set('[data-reveal]', { opacity: 0, y: 26 });
+    ScrollTrigger.batch('[data-reveal]', {
+      start: 'top 90%',
+      once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', overwrite: true });
+      }
+    });
+  }
+
+  /* count-up stats */
+  if (hasGSAP && hasST && !reduce) {
+    $$('[data-count]').forEach(function (el) {
+      var end = parseFloat(el.getAttribute('data-count')) || 0;
+      var suffix = el.getAttribute('data-suffix') || '';
+      var format = function (n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      };
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 92%',
+        once: true,
+        onEnter: function () {
+          var obj = { value: 0 };
+          el.textContent = '0' + suffix;
+          gsap.to(obj, {
+            value: end,
+            duration: 1.5,
+            ease: 'power2.out',
+            onUpdate: function () { el.textContent = format(obj.value) + suffix; },
+            onComplete: function () { el.textContent = format(end) + suffix; }
+          });
+        }
+      });
+    });
+  }
+
+  /* hand-drawn SVG underline */
+  if (hasGSAP && hasST && !reduce) {
+    $$('[data-draw]').forEach(function (path) {
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (err) { len = 0; }
+      if (!len) return;
+      gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+      gsap.to(path, {
+        strokeDashoffset: 0,
+        duration: 1.1,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: path.closest('h2') || path,
+          start: 'top 82%',
+          once: true
+        }
+      });
+    });
+  }
+
+  /* vanilla-tilt on fine pointers only */
+  if (window.VanillaTilt && finePointer && !reduce) {
+    window.VanillaTilt.init($$('[data-tilt]'), {
+      max: 5,
+      speed: 600,
+      glare: false,
+      scale: 1.008,
+      gyroscope: false,
+      perspective: 1000
+    });
+  }
+
+  /* custom cursor */
+  if (finePointer && hasGSAP) {
+    document.documentElement.classList.add('cursor-on');
+    var dot = $('.cursor-dot');
+    var ring = $('.cursor-ring');
+    var cursorShown = false;
+    gsap.set([dot, ring], { xPercent: -50, yPercent: -50, opacity: 0 });
+    var duration = reduce ? 0 : 0.12;
+    var dotX = gsap.quickTo(dot, 'x', { duration: duration, ease: 'power2.out' });
+    var dotY = gsap.quickTo(dot, 'y', { duration: duration, ease: 'power2.out' });
+    var ringX = gsap.quickTo(ring, 'x', { duration: reduce ? 0 : 0.28, ease: 'power3.out' });
+    var ringY = gsap.quickTo(ring, 'y', { duration: reduce ? 0 : 0.28, ease: 'power3.out' });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!cursorShown) {
+        cursorShown = true;
+        gsap.to([dot, ring], { opacity: 1, duration: 0.2, overwrite: true });
+      }
+      dotX(e.clientX);
+      dotY(e.clientY);
+      ringX(e.clientX);
+      ringY(e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('pointerover', function (e) {
+      var interactive = e.target.closest('a, button, [data-tilt], input, select, textarea, label, .chip');
+      if (!interactive) return;
+      ring.classList.add('is-active');
+      dot.classList.add('is-dot-active');
+    });
+    document.addEventListener('pointerout', function (e) {
+      var leaving = e.target.closest('a, button, [data-tilt], input, select, textarea, label, .chip');
+      if (!leaving) return;
+      if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('a, button, [data-tilt], input, select, textarea, label, .chip')) return;
+      ring.classList.remove('is-active');
+      dot.classList.remove('is-dot-active');
+    });
+    document.addEventListener('mouseleave', function () {
+      gsap.to([dot, ring], { opacity: 0, duration: 0.2, overwrite: true });
+      cursorShown = false;
+    });
+  }
+
+  /* mobile menu */
+  var menu = $('#mobileMenu');
+  var menuToggle = $('#menuToggle');
+  var menuClose = $('#menuClose');
+  var lastFocus = null;
+  var menuIsOpen = false;
+
+  function finishClose(immediate) {
+    function done() {
+      menu.hidden = true;
+      menu.setAttribute('aria-hidden', 'true');
+      menu.style.opacity = '';
+      document.body.classList.remove('menu-open');
+      if (menuToggle) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть меню');
+        if (immediate && lastFocus) lastFocus.focus({ preventScroll: true });
+      }
+    }
+    if (immediate || reduce || !hasGSAP) {
+      done();
+    } else {
+      gsap.to(menu, { opacity: 0, duration: 0.2, ease: 'power1.in', onComplete: done });
+    }
+  }
+
+  function openMenu() {
+    if (!menu) return;
+    lastFocus = document.activeElement;
+    menu.hidden = false;
+    menu.setAttribute('aria-hidden', 'false');
+    menuIsOpen = true;
+    document.body.classList.add('menu-open');
+    if (menuToggle) {
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Закрыть меню');
+    }
+    if (hasGSAP && !reduce) {
+      gsap.fromTo(menu, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: 'power1.out' });
+      gsap.fromTo('.mobile-menu__link', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power3.out', delay: 0.06 });
+    } else {
+      menu.style.opacity = '1';
+    }
+    if (menuClose) menuClose.focus({ preventScroll: true });
+  }
+
+  function closeMenu(immediate) {
+    if (!menu || !menuIsOpen) return;
+    menuIsOpen = false;
+    finishClose(immediate);
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      if (menuIsOpen) closeMenu(false);
+      else openMenu();
+    });
+  }
+  if (menuClose) menuClose.addEventListener('click', function () { closeMenu(true); });
+  if (menu) {
+    $$('.mobile-menu a[href^="#"]', menu).forEach(function (link) {
+      link.addEventListener('click', function () { closeMenu(true); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!menuIsOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = $$('a[href], button:not([disabled])', menu).filter(function (el) { return el.offsetParent !== null; });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1080 && menuIsOpen) closeMenu(true);
+    });
+  }
+
+  /* booking demo form */
+  var form = $('#bookingForm');
+  var success = $('#formSuccess');
+  var successName = $('#successName');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      var data = new FormData(form);
+      var name = String(data.get('name') || '').trim();
+      if (successName) successName.textContent = name ? ', ' + name : '';
+      if (success) {
+        success.hidden = false;
+        if (hasGSAP && !reduce) {
+          gsap.fromTo(success, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'back.out(1.7)' });
+        }
+        success.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      form.reset();
+    });
+  }
+
+  /* refresh after fonts so trigger positions settle */
+  if (hasGSAP && hasST) {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
+    }
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  }
+})();
+</script>
+</body>
+</html>

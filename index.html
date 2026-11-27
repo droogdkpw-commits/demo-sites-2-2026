@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Демо-макеты сайтов — 5 проектов</title>
+<style>
+:root{--bg:#0c1016;--ink:#f2efe8;--mut:#8d949e;--acc:#b79a5e;--line:rgba(242,239,232,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;padding:56px 24px;min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:34px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(34px,5.4vw,64px);line-height:.95;letter-spacing:-.03em}
+h1 em{color:var(--acc);font-style:italic}
+p{color:var(--mut);font-size:13px;line-height:1.7;max-width:340px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{position:relative;display:flex;flex-direction:column;min-height:210px;padding:22px;border:1px solid var(--line);text-decoration:none;color:inherit;background:#11161e;transition:.35s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px);background:#151b24}
+.idx{font-size:10px;letter-spacing:.18em;color:var(--acc)}
+.name{margin-top:auto;font-family:Georgia,serif;font-size:27px;line-height:1.1;letter-spacing:-.02em}
+.meta{margin-top:8px;font-size:11px;color:var(--mut);letter-spacing:.04em}
+.go{margin-top:18px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <h1>Пять макетов,<br><em>пять характеров.</em></h1>
+  <p>Демонстрационные макеты сайтов для московских студий красоты, техцентра и юридического центра. Каждый проект — отдельная папка и собственная визуальная система.</p>
+</div>
+<div class="grid"><a class="card" href="./mahaon_beauty/"><span class="idx">01</span><span class="name">МахаОн</span><span class="meta">студия красоты · Байкальская, 39</span><span class="go">Открыть макет <i>↗</i></span></a><a class="card" href="./tishina_beauty/"><span class="idx">02</span><span class="name">Тишина</span><span class="meta">код красоты · Римского-Корсакова, 11к7</span><span class="go">Открыть макет <i>↗</i></span></a><a class="card" href="./follow_beauty/"><span class="idx">03</span><span class="name">Follow Beauty Family</span><span class="meta">семейная студия · Защитников Москвы, 9к1</span><span class="go">Открыть макет <i>↗</i></span></a><a class="card" href="./kartekhnik/"><span class="idx">04</span><span class="name">КарТехник М</span><span class="meta">техцентр · Рябиновая, 28 ст6</span><span class="go">Открыть макет <i>↗</i></span></a><a class="card" href="./dolgi_zashchita/"><span class="idx">05</span><span class="name">Защита должников</span><span class="meta">юридический центр · Смоленский бульвар, 24с2</span><span class="go">Открыть макет <i>↗</i></span></a></div>
+<footer><span>Demo sites / 2026</span><span>GitHub Pages</span></footer>
+</div>
+</body>
+</html>
